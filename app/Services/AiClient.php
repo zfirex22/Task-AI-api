@@ -71,6 +71,7 @@ class AiClient
         if ($response->status() === 429) {
             throw new AiException('Troppe richieste al servizio AI, riprova tra poco.', 429);
         }
+        
 
         if ($response->failed()) {
             // Il dettaglio dell'errore (chiave sbagliata, modello inesistente...)
@@ -88,6 +89,16 @@ class AiClient
         if ($response->json('choices.0.finish_reason') === 'length') {
             Log::warning('AI: risposta troncata per limite di token');
         }
+
+        // Token usati da questa richiesta (in ingresso, in uscita, totale).
+        Log::debug('AI: token usati', $response->json('usage', []));
+
+        // Limiti rimasti, dagli header che Groq manda con ogni risposta.
+        Log::debug('AI: limiti Groq', [
+            'token rimasti al minuto' => $response->header('x-ratelimit-remaining-tokens'),
+            'richieste rimaste oggi' => $response->header('x-ratelimit-remaining-requests'),
+            'azzeramento token tra' => $response->header('x-ratelimit-reset-tokens'),
+        ]);
 
         return $response;
     }
