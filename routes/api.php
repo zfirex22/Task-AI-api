@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\AgentController;
 use App\Http\Controllers\Api\AiController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ProjectController;
+use App\Http\Controllers\Api\RagController;
 use App\Http\Controllers\Api\TagController;
 use App\Http\Controllers\Api\TaskController;
 use Illuminate\Support\Facades\Route;
@@ -31,5 +32,6 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/ai/parse-tasks', [AiController::class, 'parseTasks']);
         Route::post('/ai/chat', [AiController::class, 'chat']);
         Route::post('/ai/agent', [AgentController::class, 'chat']);
+        Route::post('/ai/dispense', [RagController::class, 'ask']);
     });
 });

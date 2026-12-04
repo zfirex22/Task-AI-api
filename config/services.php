@@ -41,4 +41,11 @@ return [
         'model' => env('GROQ_MODEL', 'openai/gpt-oss-20b'),
     ],
 
+    // Workflow RAG di n8n (domande sulle dispense). Il segreto deve essere
+    // uguale a quello della credenziale Header Auth del nodo Webhook.
+    'n8n' => [
+        'rag_url' => env('N8N_RAG_URL', 'http://127.0.0.1:5678/webhook/dispense'),
+        'secret' => env('N8N_WEBHOOK_SECRET'),
+    ],
+
 ];
