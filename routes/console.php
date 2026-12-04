@@ -12,5 +12,5 @@ Artisan::command('inspire', function () {
 // in scadenza il giorno dopo. Lo esegue lo scheduler di Laravel:
 // in sviluppo con "php artisan schedule:work".
 Schedule::command('tasks:promemoria')
-    ->dailyAt('07:00')
+    ->dailyAt('16:44')
     ->timezone('Europe/Rome');

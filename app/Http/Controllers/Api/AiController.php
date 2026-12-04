@@ -7,6 +7,9 @@ use App\Http\Resources\TaskResource;
 use App\Services\AiClient;
 use App\Support\Calendario;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+
+use function Psy\debug;
 
 class AiController extends Controller
 {
@@ -35,11 +38,13 @@ class AiController extends Controller
           (per "domani", "martedì", "entro venerdì" usa le date dei prossimi giorni), altrimenti null.
         Se il testo non contiene cose da fare, rispondi con un array vuoto: []
         PROMPT;
-
+        Log::debug("parseTasks AI istruzioni",[$istruzioni]);
+        Log::debug("parseTasks AI messaggio utente", [$data['text']]);
         $risposta = $ai->chatJson([
             ['role' => 'system', 'content' => $istruzioni],
             ['role' => 'user', 'content' => $data['text']],
         ]);
+        Log::debug("parseTasks AI Response", [$risposta]);
 
         // La risposta del modello è un dato NON verificato, come un input
         // dell'utente: controllo ogni elemento prima di salvarlo.
