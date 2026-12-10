@@ -59,8 +59,8 @@ class Task extends Model
         }
 
         return $query->where(function (Builder $q) use ($term) {
-            $q->where('title', 'like', "%{$term}%")
-              ->orWhere('notes', 'like', "%{$term}%");
+            $q->whereLike('title', "%{$term}%")
+            ->orWhereLike('notes', "%{$term}%");
         });
     }
 }
