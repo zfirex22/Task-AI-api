@@ -1,0 +1,33 @@
+# Esegue i test a ogni push e a ogni pull request.
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Scarica il codice
+        uses: actions/checkout@v5
+
+      - name: Installa PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_sqlite, intl, bcmath
+          coverage: none
+
+      - name: Installa le dipendenze
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Prepara il file .env
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Esegui i test
+        run: php artisan test
