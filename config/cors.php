@@ -12,7 +12,7 @@ return [
 
     // In sviluppo il client React gira su http://localhost:5173.
     // In produzione qui va l'indirizzo esatto del frontend, non l'asterisco.
-    'allowed_origins' => ['*'],
+    'allowed_origins' => [env('FRONTEND_URL', 'https://task-client-xi.vercel.app')],
 
     'allowed_origins_patterns' => [],
 
