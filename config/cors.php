@@ -13,7 +13,7 @@ return [
     // In sviluppo il client React gira su http://localhost:5173.
     // In produzione qui va l'indirizzo esatto del frontend, non l'asterisco.
     'allowed_origins' => [env('FRONTEND_URL', 'http://localhost:5173')],
-
+    
     'allowed_origins_patterns' => [],
 
     'allowed_headers' => ['*'],

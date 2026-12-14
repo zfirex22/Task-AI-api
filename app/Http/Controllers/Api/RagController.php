@@ -25,6 +25,7 @@ class RagController extends Controller
             $response = Http::withHeaders([
                 // Segreto condiviso con il nodo Webhook di n8n (Header Auth):
                 // solo chi lo conosce può chiamare il workflow.
+                //X-Webhook-Secret poichè viene passato tramite http è case insensitive
                 'X-Webhook-Secret' => config('services.n8n.secret'),
             ])
                 ->timeout(60) // embedding locale + ricerca + risposta: può servire più tempo
